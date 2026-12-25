@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/leads/[id]/reactivation/route.ts b/app/api/v1/leads/[id]/reactivation/route.ts
+index ca0efe10..13c1209d 100644
+--- a/app/api/v1/leads/[id]/reactivation/route.ts
++++ b/app/api/v1/leads/[id]/reactivation/route.ts
+@@ -72,7 +72,7 @@ export async function POST(req: NextRequest, ctx: RouteCtx): Promise<Response> {
+   // Negócio marcado como não comercial (#4191) não é retomado. Marcar já encerra
+   // a proposta; isto alcança a que estava pendente de antes. Encerrada aqui, o
+   // UPDATE abaixo não a acha e a pessoa recebe o 409 com o motivo.
+-  if (decision === "accept") {
++  if (decision) {
+     const { data: alvo } = await supabase
+       .from("crm_leads")
+       .select("nao_comercial_em")

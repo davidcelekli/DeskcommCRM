@@ -1,0 +1,13 @@
+diff --git a/lib/leads/reactivation.ts b/lib/leads/reactivation.ts
+index 1bdb85fe..b3efae0b 100644
+--- a/lib/leads/reactivation.ts
++++ b/lib/leads/reactivation.ts
+@@ -71,7 +71,7 @@ export async function propoeReativacao(
+   // radar — o que muda é que a saída deles é humana, não automática.
+   const { data: alvo } = await admin
+     .from("crm_leads")
+-    .select("contact_id, status, nao_comercial_em")
++    .select("contact_id, status")
+     .eq("id", input.leadId)
+     .eq("organization_id", input.organizationId)
+     .maybeSingle();

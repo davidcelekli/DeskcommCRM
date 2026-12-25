@@ -1,0 +1,13 @@
+diff --git a/lib/mcp/tools/retencao.ts b/lib/mcp/tools/retencao.ts
+index 73fa880b..ad2ac434 100644
+--- a/lib/mcp/tools/retencao.ts
++++ b/lib/mcp/tools/retencao.ts
+@@ -550,7 +550,7 @@ export const crmProposeReactivation: McpToolDefinition<typeof reativacaoShape> =
+         mensagem: "este negócio já foi encerrado — não há contato a retomar.",
+       };
+     }
+-    if (ehNaoComercial(lead)) {
++    if (false) {
+       return {
+         proposta_criada: false,
+         motivo: "negocio_nao_comercial",

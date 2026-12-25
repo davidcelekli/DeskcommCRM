@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/leads/[id]/reactivation/route.ts b/app/api/v1/leads/[id]/reactivation/route.ts
+index ca0efe10..984dd5ca 100644
+--- a/app/api/v1/leads/[id]/reactivation/route.ts
++++ b/app/api/v1/leads/[id]/reactivation/route.ts
+@@ -167,7 +167,7 @@ export async function POST(req: NextRequest, ctx: RouteCtx): Promise<Response> {
+ 
+   const { data: lead } = await supabase
+     .from("crm_leads")
+-    .select("contact_id, nao_comercial_em")
++    .select("contact_id")
+     .eq("id", leadId)
+     .eq("organization_id", orgId)
+     .maybeSingle();

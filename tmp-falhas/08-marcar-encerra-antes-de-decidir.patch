@@ -1,0 +1,12 @@
+diff --git a/lib/leads/classificacao-comercial.ts b/lib/leads/classificacao-comercial.ts
+index 52fd699f..057cc5aa 100644
+--- a/lib/leads/classificacao-comercial.ts
++++ b/lib/leads/classificacao-comercial.ts
+@@ -130,6 +130,7 @@ export async function classificaNegocioComoNaoComercial(
+   if (erro) return { ok: false, codigo: "internal_error", mensagem: erro, httpStatus: 500 };
+   if (linha === null) return naoEncontrado;
+ 
++  await encerraPropostaDeReativacao(supabase, { organizationId: input.organizationId, leadId: input.leadId });
+   const decisao = decidirClassificacao(estadoDa(linha), input.motivo);
+   if (decisao.acao === "recusar") {
+     return {

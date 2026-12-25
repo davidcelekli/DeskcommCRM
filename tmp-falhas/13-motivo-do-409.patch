@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/leads/[id]/reactivation/route.ts b/app/api/v1/leads/[id]/reactivation/route.ts
+index ca0efe10..aec09f03 100644
+--- a/app/api/v1/leads/[id]/reactivation/route.ts
++++ b/app/api/v1/leads/[id]/reactivation/route.ts
+@@ -145,7 +145,7 @@ export async function POST(req: NextRequest, ctx: RouteCtx): Promise<Response> {
+             .eq("id", leadId)
+             .eq("organization_id", orgId)
+             .maybeSingle();
+-          if (ehNaoComercial(negocio)) {
++          if (false) {
+             motivo = t("encerrada porque o negócio foi classificado como não comercial");
+           } else {
+             motivo =
