@@ -1,0 +1,13 @@
+diff --git a/lib/leads/previsao.ts b/lib/leads/previsao.ts
+index 013f2431d..1dc9671c5 100644
+--- a/lib/leads/previsao.ts
++++ b/lib/leads/previsao.ts
+@@ -305,7 +305,7 @@ export function previsao(
+ 
+   // #4191: marcar como não comercial não muda `status`, então o negócio chega aqui
+   // aberto. O corte vem antes de todos os baldes, com a mesma regra do funil.
+-  for (const lead of apenasComerciais(leadsAbertos)) {
++  for (const lead of leadsAbertos.filter((l) => l.nao_comercial_em)) {
+     if (lead.status !== "open") continue;
+ 
+     const moeda = moedaDe(lead);

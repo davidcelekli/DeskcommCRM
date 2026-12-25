@@ -1,0 +1,21 @@
+diff --git a/lib/leads/previsao.ts b/lib/leads/previsao.ts
+index 013f2431d..376660f08 100644
+--- a/lib/leads/previsao.ts
++++ b/lib/leads/previsao.ts
+@@ -305,7 +305,7 @@ export function previsao(
+ 
+   // #4191: marcar como não comercial não muda `status`, então o negócio chega aqui
+   // aberto. O corte vem antes de todos os baldes, com a mesma regra do funil.
+-  for (const lead of apenasComerciais(leadsAbertos)) {
++  for (const lead of leadsAbertos) {
+     if (lead.status !== "open") continue;
+ 
+     const moeda = moedaDe(lead);
+@@ -334,6 +334,7 @@ export function previsao(
+       recorrenciaNaoMensal.set(moeda, baldeFora);
+     }
+ 
++    if (lead.nao_comercial_em) continue;
+     // SEM PROBABILIDADE: não pesa e não some. Vem antes da data de propósito —
+     // um negócio sem probabilidade e sem data é incerto nos DOIS eixos, e
+     // contá-lo duas vezes sugeriria que são problemas separados.

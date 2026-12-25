@@ -1,0 +1,46 @@
+name: tmp-previsao-nc
+on:
+  push:
+    branches: ["tmp-previsao-nc-*"]
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=12288
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["pnpm typecheck", "pnpm lint", "pnpm lint:channels", "pnpm cercas", "pnpm release:conferir", "pnpm test:unit --shard=1/8", "pnpm test:unit --shard=2/8", "pnpm test:unit --shard=3/8", "pnpm test:unit --shard=4/8", "pnpm test:unit --shard=5/8", "pnpm test:unit --shard=6/8", "pnpm test:unit --shard=7/8", "pnpm test:unit --shard=8/8"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/preparar-node
+        timeout-minutes: 5
+      # Mede a árvore do PR: sem este workflow e sem as falhas.
+      - run: rm -rf tmp-falhas .github/workflows/tmp-previsao-nc.yml
+      - run: ${{ matrix.cmd }}
+  falhas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 3 }
+      - uses: ./.github/actions/preparar-node
+        timeout-minutes: 5
+      - run: |
+          rodar() { NO_COLOR=1 npx vitest run "app/api/v1/pipelines/[id]/forecast/" lib/leads/previsao.test.ts lib/leads/elegibilidade-comercial.test.ts tests/unit/previsao-visibilidade.test.ts tests/unit/previsao-respeita-a-moeda.test.tsx tests/unit/token-por-area/config-r1-lote3.test.ts > saida.txt 2>&1; c=$?; grep -aE "^ *(FAIL|Test Files|Tests)|AssertionError|TypeError|^ *[-+] " saida.txt | sort -u | head -60; return $c; }
+          echo "=== VERDE (PR)"; rodar || exit 1
+          ruim=0
+          for p in tmp-falhas/*.patch; do
+            echo "=== FALHA $p"; git apply "$p" || exit 1
+            if rodar; then echo "!!! SOBREVIVEU $p"; ruim=1; fi
+            git apply -R "$p"
+          done
+          echo "=== TESTE NOVO COM O CODIGO DA MAIN"
+          git fetch -q --depth 1 https://github.com/melgarafael/DeskcommCRM 2cc711cf285f4d48dabfc5bf1eafd1bf0dc8b1c4 || exit 1
+          git checkout -q FETCH_HEAD -- lib/leads/previsao.ts || exit 1
+          if rodar; then echo "!!! MAIN VERDE"; ruim=1; fi
+          exit $ruim
+        shell: bash {0}

@@ -1,0 +1,13 @@
+diff --git a/lib/leads/previsao.ts b/lib/leads/previsao.ts
+index 013f2431d..5eda5a2d8 100644
+--- a/lib/leads/previsao.ts
++++ b/lib/leads/previsao.ts
+@@ -471,7 +471,7 @@ export async function carregarPrevisao(
+         .from("crm_leads")
+         .select<string, LeadDaPrevisao>(
+           "id, stage_id, status, value_cents, currency, expected_close_date, " +
+-            "recurring_value_cents, recurring_period, recurring_months, nao_comercial_em",
++            "recurring_value_cents, recurring_period, recurring_months",
+           contar ? { count: "exact" } : undefined,
+         )
+         .eq("organization_id", organizationId)
