@@ -1,0 +1,46 @@
+name: tmp-proposta-moeda
+on:
+  push:
+    branches: ["tmp-proposta-moeda-*"]
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=8192
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["pnpm typecheck", "pnpm lint", "pnpm lint:channels", "pnpm cercas", "pnpm release:conferir", "pnpm test:unit --shard=1/4", "pnpm test:unit --shard=2/4", "pnpm test:unit --shard=3/4", "pnpm test:unit --shard=4/4"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/preparar-node
+        timeout-minutes: 5
+      # Mede a árvore do PR: sem este workflow e sem as falhas.
+      - run: rm -rf tmp-falhas .github/workflows/tmp-proposta-moeda.yml
+      - run: ${{ matrix.cmd }}
+  falhas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 3 }
+      - uses: ./.github/actions/preparar-node
+        timeout-minutes: 5
+      - run: |
+          T="app/api/v1/proposals/[id]/send/route.test.ts tests/unit/valor-pelas-vendas-no-envio-da-proposta.test.ts"
+          rodar() { NO_COLOR=1 npx vitest run "app/api/v1/proposals/[id]/send/route.test.ts" tests/unit/valor-pelas-vendas-no-envio-da-proposta.test.ts > saida.txt 2>&1; c=$?; grep -aE "^ *(FAIL|Test Files|Tests)|AssertionError|TypeError|^ *[-+] " saida.txt | sort -u | head -60; return $c; }
+          echo "=== VERDE (PR)"; rodar || exit 1
+          ruim=0
+          for p in tmp-falhas/*.patch; do
+            echo "=== FALHA $p"; git apply "$p" || exit 1
+            if rodar; then echo "!!! SOBREVIVEU $p"; ruim=1; fi
+            git apply -R "$p"
+          done
+          echo "=== TESTE NOVO COM O CODIGO DA MAIN"
+          git checkout f12686e0977fb236840d93431c6a640742ff9e6c -- "app/api/v1/proposals/[id]/send/route.ts" lib/propostas/valor-do-negocio.ts || exit 1
+          if rodar; then echo "!!! MAIN VERDE"; ruim=1; fi
+          exit $ruim
+        shell: bash {0}

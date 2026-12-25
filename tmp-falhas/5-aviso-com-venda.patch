@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/proposals/[id]/send/route.ts b/app/api/v1/proposals/[id]/send/route.ts
+index f9cb703c..12de8cf7 100644
+--- a/app/api/v1/proposals/[id]/send/route.ts
++++ b/app/api/v1/proposals/[id]/send/route.ts
+@@ -373,7 +373,7 @@ export async function POST(_req: NextRequest, ctx: Ctx): Promise<Response> {
+       organizationId: authz.org.orgId, leadId: proposta.lead_id, totalCents: totalDoLead,
+     });
+     // Só quando a moeda é a única razão: com venda, o valor já não mudaria.
+-    const avisoDaMoeda = itens.length > 0 && emOutraMoeda && !lead?.valor_pelas_vendas
++    const avisoDaMoeda = itens.length > 0 && emOutraMoeda
+       ? `. O valor do negócio não mudou: ele está em ${moedaDoNegocio} e a proposta em ${propostaAlvo.moeda}`
+       : "";
+     await emitLeadActivity(admin, {

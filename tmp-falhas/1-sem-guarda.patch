@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/proposals/[id]/send/route.ts b/app/api/v1/proposals/[id]/send/route.ts
+index f9cb703c..e75c6f69 100644
+--- a/app/api/v1/proposals/[id]/send/route.ts
++++ b/app/api/v1/proposals/[id]/send/route.ts
+@@ -369,7 +369,7 @@ export async function POST(_req: NextRequest, ctx: Ctx): Promise<Response> {
+     // Em outra moeda também não: o número sairia com o rótulo da moeda do negócio.
+     const moedaDoNegocio = lead?.currency;
+     const emOutraMoeda = negocioEmOutraMoeda(moedaDoNegocio, propostaAlvo.moeda);
+-    const valorMudou = itens.length > 0 && !emOutraMoeda && await gravarValorDaPropostaNoNegocio(admin, {
++    const valorMudou = itens.length > 0 && await gravarValorDaPropostaNoNegocio(admin, {
+       organizationId: authz.org.orgId, leadId: proposta.lead_id, totalCents: totalDoLead,
+     });
+     // Só quando a moeda é a única razão: com venda, o valor já não mudaria.
