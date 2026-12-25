@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 3 }
+        with: { fetch-depth: 4 }
       - uses: ./.github/actions/preparar-node
         timeout-minutes: 5
       - run: |
@@ -39,7 +39,7 @@ jobs:
             git apply -R "$p"
           done
           echo "=== TESTES NOVOS COM O CODIGO DA MAIN"
-          git checkout HEAD~2 -- "app/api/v1/leads/[id]/reactivation/route.ts" lib/leads/reactivation.ts lib/leads/risk-seed.ts lib/leads/classificacao-comercial.ts lib/mcp/tools/retencao.ts components/kanban/ClassificacaoComercial.tsx || exit 1
+          git checkout HEAD~3 -- "app/api/v1/leads/[id]/reactivation/route.ts" lib/leads/reactivation.ts lib/leads/risk-seed.ts lib/leads/classificacao-comercial.ts lib/mcp/tools/retencao.ts components/kanban/ClassificacaoComercial.tsx || exit 1
           if rodar; then echo "!!! MAIN VERDE"; ruim=1; fi
           exit $ruim
         shell: bash {0}

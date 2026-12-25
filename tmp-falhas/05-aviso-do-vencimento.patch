@@ -1,11 +1,11 @@
 diff --git a/lib/leads/reactivation.ts b/lib/leads/reactivation.ts
-index 1bdb85fe..16f8956d 100644
+index 77805fdc..156d189e 100644
 --- a/lib/leads/reactivation.ts
 +++ b/lib/leads/reactivation.ts
 @@ -325,7 +325,7 @@ export async function venceReativacoes(
      //
-     // Negócio não comercial (#4191) também fica fora do aviso. É como terminam as
-     // propostas que já estavam pendentes quando ele foi marcado.
+     // Negócio não comercial (#4191) também fica fora do aviso. Marcar já
+     // encerra a proposta; isto é para a que ficou pendente de antes dessa regra.
 -    if (p.crm_leads?.status === "open" && ehComercial(p.crm_leads)) expiradas.push(p);
 +    if (p.crm_leads?.status === "open") expiradas.push(p);
  
