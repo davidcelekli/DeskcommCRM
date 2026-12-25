@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/leads/[id]/reactivation/route.ts b/app/api/v1/leads/[id]/reactivation/route.ts
+index ca0efe10..a9f9bf36 100644
+--- a/app/api/v1/leads/[id]/reactivation/route.ts
++++ b/app/api/v1/leads/[id]/reactivation/route.ts
+@@ -79,7 +79,7 @@ export async function POST(req: NextRequest, ctx: RouteCtx): Promise<Response> {
+       .eq("id", leadId)
+       .eq("organization_id", orgId)
+       .maybeSingle();
+-    if (ehNaoComercial(alvo)) {
++    if (false) {
+       await encerraPropostaDeReativacao(supabase, { organizationId: orgId, leadId });
+     }
+   }

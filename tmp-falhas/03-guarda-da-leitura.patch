@@ -1,0 +1,12 @@
+diff --git a/lib/leads/reactivation.ts b/lib/leads/reactivation.ts
+index 1bdb85fe..04ffc7bc 100644
+--- a/lib/leads/reactivation.ts
++++ b/lib/leads/reactivation.ts
+@@ -85,7 +85,6 @@ export async function propoeReativacao(
+   // a corrida com o fecho é o INSERT condicionado abaixo que fecha (#6721).
+   if (negocio.status !== "open") return null;
+   // Nem o que a equipe marcou como não comercial (#4191): não há venda a retomar.
+-  if (ehNaoComercial(negocio)) return null;
+ 
+   const { data: viva } = await admin
+     .from("crm_lead_reactivations")

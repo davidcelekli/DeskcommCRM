@@ -1,0 +1,45 @@
+name: tmp-retomada
+on:
+  push:
+    branches: ["tmp-retomada-*"]
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=12288
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["pnpm typecheck", "pnpm lint", "pnpm lint:channels", "pnpm cercas", "pnpm release:conferir", "pnpm test:unit --shard=1/8", "pnpm test:unit --shard=2/8", "pnpm test:unit --shard=3/8", "pnpm test:unit --shard=4/8", "pnpm test:unit --shard=5/8", "pnpm test:unit --shard=6/8", "pnpm test:unit --shard=7/8", "pnpm test:unit --shard=8/8"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/preparar-node
+        timeout-minutes: 5
+      # Mede a árvore do PR: sem este workflow e sem as falhas.
+      - run: rm -rf tmp-falhas .github/workflows/tmp-retomada.yml
+      - run: ${{ matrix.cmd }}
+  falhas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 3 }
+      - uses: ./.github/actions/preparar-node
+        timeout-minutes: 5
+      - run: |
+          rodar() { NO_COLOR=1 npx vitest run tests/unit/retomada-em-negocio-nao-comercial.test.ts tests/unit/reactivacao-409-distingue-fecho-do-prazo.test.ts tests/unit/reativacao-proposta-nao-nasce-em-negocio-fechado.test.ts tests/unit/mcp-retencao-tools.test.ts lib/leads/reactivation.test.ts lib/leads/classificacao-comercial.test.ts lib/leads/classificacao-comercial-corrida.test.ts components/kanban/classificacao-comercial-chama-a-rota.test.tsx > saida.txt 2>&1; c=$?; grep -aE "^ *(FAIL|Test Files|Tests)|AssertionError|TypeError|Error:" saida.txt | sort -u | head -60; return $c; }
+          echo "=== VERDE (PR)"; rodar || { tail -80 saida.txt; exit 1; }
+          ruim=0
+          for p in tmp-falhas/*.patch; do
+            echo "=== FALHA $p"; git apply "$p" || exit 1
+            if rodar; then echo "!!! SOBREVIVEU $p"; ruim=1; fi
+            git apply -R "$p"
+          done
+          echo "=== TESTES NOVOS COM O CODIGO DA MAIN"
+          git checkout HEAD~2 -- "app/api/v1/leads/[id]/reactivation/route.ts" lib/leads/reactivation.ts lib/leads/risk-seed.ts lib/leads/classificacao-comercial.ts lib/mcp/tools/retencao.ts components/kanban/ClassificacaoComercial.tsx || exit 1
+          if rodar; then echo "!!! MAIN VERDE"; ruim=1; fi
+          exit $ruim
+        shell: bash {0}

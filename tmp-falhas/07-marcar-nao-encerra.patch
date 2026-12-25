@@ -1,0 +1,15 @@
+diff --git a/lib/leads/classificacao-comercial.ts b/lib/leads/classificacao-comercial.ts
+index 52fd699f..5aebc142 100644
+--- a/lib/leads/classificacao-comercial.ts
++++ b/lib/leads/classificacao-comercial.ts
+@@ -208,10 +208,6 @@ export async function classificaNegocioComoNaoComercial(
+ 
+   // A proposta de retomar que estava no card acaba aqui, como acaba no fecho
+   // (#6713). Falha baixa dentro do helper: a classificação já valeu.
+-  await encerraPropostaDeReativacao(supabase, {
+-    organizationId: input.organizationId,
+-    leadId: input.leadId,
+-  });
+ 
+   await registrarNaTimeline(supabase, {
+     organizationId: input.organizationId,

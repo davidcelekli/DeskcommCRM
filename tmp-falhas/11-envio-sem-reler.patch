@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/leads/[id]/reactivation/route.ts b/app/api/v1/leads/[id]/reactivation/route.ts
+index ca0efe10..739ff3bc 100644
+--- a/app/api/v1/leads/[id]/reactivation/route.ts
++++ b/app/api/v1/leads/[id]/reactivation/route.ts
+@@ -188,7 +188,7 @@ export async function POST(req: NextRequest, ctx: RouteCtx): Promise<Response> {
+   // mas o raro acontece quando o agente agenda ENTRE a proposta e o clique.
+   let envioAgendado = false;
+   // Relido DEPOIS da decisão: negócio marcado no mesmo instante não recebe envio.
+-  if (decision === "accept" && contactId && ehComercial(lead)) {
++  if (decision === "accept" && contactId) {
+     const { data: pendente } = await supabase
+       .from("cron_jobs")
+       .select("id")

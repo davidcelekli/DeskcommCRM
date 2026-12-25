@@ -1,0 +1,13 @@
+diff --git a/lib/leads/reactivation.ts b/lib/leads/reactivation.ts
+index 1bdb85fe..9e53d21d 100644
+--- a/lib/leads/reactivation.ts
++++ b/lib/leads/reactivation.ts
+@@ -288,7 +288,7 @@ export async function venceReativacoes(
+     // `crm_leads` pelo `contact_id` (vínculo da atividade) e pelo `status`
+     // (só negócio ainda aberto gera aviso). O TÍTULO do negócio não é lido
+     // aqui: ele é dado pessoal e quem o mostra o resolve na leitura (#5238).
+-    .select("id, lead_id, organization_id, expires_at, crm_leads(contact_id, status, nao_comercial_em)")
++    .select("id, lead_id, organization_id, expires_at, crm_leads(contact_id, status)")
+     .eq("organization_id", organizationId)
+     .eq("status", "pending")
+     .lt("expires_at", now.toISOString());
