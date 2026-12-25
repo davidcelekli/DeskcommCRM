@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/proposals/[id]/send/route.ts b/app/api/v1/proposals/[id]/send/route.ts
+index f9cb703c..8cc18272 100644
+--- a/app/api/v1/proposals/[id]/send/route.ts
++++ b/app/api/v1/proposals/[id]/send/route.ts
+@@ -171,7 +171,7 @@ export async function POST(_req: NextRequest, ctx: Ctx): Promise<Response> {
+   const { data: lead } = proposta.lead_id
+     ? await admin
+         .from("crm_leads")
+-        .select("id, contact_id, value_cents, currency, valor_pelas_vendas")
++        .select("id, contact_id, value_cents, valor_pelas_vendas")
+         .eq("organization_id", authz.org.orgId)
+         .eq("id", proposta.lead_id)
+         .maybeSingle()

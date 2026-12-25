@@ -1,0 +1,12 @@
+diff --git a/lib/propostas/valor-do-negocio.ts b/lib/propostas/valor-do-negocio.ts
+index 18ec0c75..bc930a83 100644
+--- a/lib/propostas/valor-do-negocio.ts
++++ b/lib/propostas/valor-do-negocio.ts
+@@ -45,7 +45,6 @@ export async function gravarValorDaPropostaNoNegocio(
+     .update({ value_cents: alvo.totalCents })
+     .eq("organization_id", alvo.organizationId)
+     .eq("id", alvo.leadId)
+-    .eq("valor_pelas_vendas", false)
+     .select("id");
+   return (data?.length ?? 0) > 0;
+ }

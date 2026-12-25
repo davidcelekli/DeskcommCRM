@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/proposals/[id]/send/route.ts b/app/api/v1/proposals/[id]/send/route.ts
+index f9cb703c..cbd706a5 100644
+--- a/app/api/v1/proposals/[id]/send/route.ts
++++ b/app/api/v1/proposals/[id]/send/route.ts
+@@ -380,7 +380,7 @@ export async function POST(_req: NextRequest, ctx: Ctx): Promise<Response> {
+       organizationId: authz.org.orgId, leadId: proposta.lead_id, contactId: proposta.contact_id,
+       type: "proposal_sent", sourceModule: "proposals", sourceId: propostaAlvo.id,
+       actor: { type: "user", id: authz.user.id },
+-      reason: `Proposta ${numeroEAno.numero}/${numeroEAno.ano} enviada ao cliente${avisoDaMoeda}`,
++      reason: `Proposta ${numeroEAno.numero}/${numeroEAno.ano} enviada ao cliente`,
+     });
+     if (valorMudou) {
+       await emitLeadActivity(admin, {

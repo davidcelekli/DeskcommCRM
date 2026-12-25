@@ -1,0 +1,13 @@
+diff --git a/app/api/v1/proposals/[id]/send/route.ts b/app/api/v1/proposals/[id]/send/route.ts
+index f9cb703c..753572e2 100644
+--- a/app/api/v1/proposals/[id]/send/route.ts
++++ b/app/api/v1/proposals/[id]/send/route.ts
+@@ -368,7 +368,7 @@ export async function POST(_req: NextRequest, ctx: Ctx): Promise<Response> {
+     // Com venda registrada o valor é a soma das vendas, e o envio não o troca (#5254).
+     // Em outra moeda também não: o número sairia com o rótulo da moeda do negócio.
+     const moedaDoNegocio = lead?.currency;
+-    const emOutraMoeda = negocioEmOutraMoeda(moedaDoNegocio, propostaAlvo.moeda);
++    const emOutraMoeda = negocioEmOutraMoeda(moedaDoNegocio, "BRL");
+     const valorMudou = itens.length > 0 && !emOutraMoeda && await gravarValorDaPropostaNoNegocio(admin, {
+       organizationId: authz.org.orgId, leadId: proposta.lead_id, totalCents: totalDoLead,
+     });

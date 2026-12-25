@@ -1,0 +1,13 @@
+diff --git a/lib/propostas/valor-do-negocio.ts b/lib/propostas/valor-do-negocio.ts
+index 18ec0c75..7bada7e8 100644
+--- a/lib/propostas/valor-do-negocio.ts
++++ b/lib/propostas/valor-do-negocio.ts
+@@ -28,7 +28,7 @@ export function negocioEmOutraMoeda(
+   moedaDoNegocio: string | null | undefined,
+   moedaDaProposta: string,
+ ): boolean {
+-  return Boolean(moedaDoNegocio) && moedaDoNegocio !== MOEDA_PADRAO && moedaDoNegocio !== moedaDaProposta;
++  return moedaDoNegocio !== MOEDA_PADRAO && moedaDoNegocio !== moedaDaProposta;
+ }
+ 
+ /**
